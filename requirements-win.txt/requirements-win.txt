@@ -1,2 +1,0 @@
--r requirements.txt
-MetaTrader5>=5.0.45
