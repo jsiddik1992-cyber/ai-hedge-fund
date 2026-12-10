@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+.env
+.env.*
+!.env.example
+
+accounts.json
+memory.json
+new_rules.json
+*.log
+public_url.txt
+cloudflared.exe

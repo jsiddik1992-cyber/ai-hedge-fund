@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AETHELWULF // QUANTITATIVE CAPITAL - Autonomous AI Hedge Fund</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #06090e;
+      --bg-surface: #0b111a;
+      --bg-surface-elevated: #111a26;
+      --bg-surface-hover: #162232;
+      --border-subtle: #1c2b3f;
+      --border-accent: #263a54;
+      --text-main: #f0f4f8;
+      --text-muted: #8295ab;
+      --text-dim: #4b5d73;
+      --cyan: #00d2ff;
+      --cyan-glow: rgba(0, 210, 255, 0.25);
+      --green: #00e676;
+      --green-glow: rgba(0, 230, 118, 0.25);
+      --red: #ff1744;
+      --red-glow: rgba(255, 23, 68, 0.25);
+      --amber: #ffab00;
+      --amber-glow: rgba(255, 171, 0, 0.25);
+      --purple: #b388ff;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Top Navigation Bar */
+    .header-bar {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--cyan), #3b82f6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #06090e;
+      box-shadow: 0 0 15px var(--cyan-glow);
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      color: var(--text-main);
+      text-transform: uppercase;
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+      font-family: var(--font-mono);
+    }
+
+    .control-deck {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-surface-elevated);
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .control-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    select, input[type="number"], input[type="text"], input[type="password"] {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-accent);
+      color: var(--text-main);
+      padding: 5px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--cyan);
+    }
+
+    .btn {
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-toggle-engine {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-toggle-engine.running {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-primary {
+      background-color: var(--bg-surface-elevated);
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+    }
+
+    .btn-primary:hover {
+      background-color: rgba(0, 210, 255, 0.1);
+      box-shadow: 0 0 10px var(--cyan-glow);
+    }
+
+    .btn-danger-sm {
+      background-color: rgba(255, 23, 68, 0.15);
+      color: var(--red);
+      border: 1px solid rgba(255, 23, 68, 0.4);
+      padding: 3px 8px;
+      font-size: 11px;
+      border-radius: 4px;
+    }
+
+    .btn-danger-sm:hover {
+      background-color: var(--red);
+      color: #fff;
+    }
+
+    /* Main Container & Grid */
+    .dashboard-container {
+      max-width: 1720px;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Metric Cards Row */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .metric-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 16px 20px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .metric-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+
+    .metric-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background-color: var(--cyan);
+    }
+
+    .metric-card.green::before { background-color: var(--green); }
+    .metric-card.amber::before { background-color: var(--amber); }
+    .metric-card.purple::before { background-color: var(--purple); }
+
+    .metric-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .metric-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .metric-value {
+      font-size: 26px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      color: var(--text-main);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .metric-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--text-dim);
+      display: inline-block;
+    }
+
+    .pulse-dot.active {
+      background-color: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.2); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* 2-Column Split: Intelligence & Network Topology */
+    .intelligence-row {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+
+    .card-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.8px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .decision-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .decision-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .badge-signal {
+      font-size: 18px;
+      font-weight: 800;
+      padding: 6px 18px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-family: var(--font-mono);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-BUY {
+      background-color: rgba(0, 230, 118, 0.15);
+      color: var(--green);
+      border: 1px solid var(--green);
+      box-shadow: 0 0 15px var(--green-glow);
+    }
+
+    .badge-SELL {
+      background-color: rgba(255, 23, 68, 0.15);
+      color: var(--red);
+      border: 1px solid var(--red);
+      box-shadow: 0 0 15px var(--red-glow);
+    }
+
+    .badge-HOLD {
+      background-color: rgba(255, 171, 0, 0.15);
+      color: var(--amber);
+      border: 1px solid var(--amber);
+    }
+
+    .target-asset-tag {
+      font-size: 16px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      color: var(--cyan);
+      background-color: var(--bg-surface-elevated);
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .confidence-meter-container {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .confidence-bar-bg {
+      background-color: var(--bg-surface-elevated);
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .confidence-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, var(--cyan));
+      transition: width 0.4s ease;
+    }
+
+    .stop-target-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stop-target-box {
+      background-color: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 10px 14px;
+    }
+
+    .box-title {
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .box-val {
+      font-size: 15px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 4px;
+    }
+
+    .logic-box {
+      background-color: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: #94a3b8;
+      font-family: var(--font-mono);
+      line-height: 1.6;
+      max-height: 110px;
+      overflow-y: auto;
+    }
+
+    /* Canvas Multi-Asset Topology */
+    .topology-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    #topologyCanvas {
+      width: 100%;
+      height: 280px;
+      background-color: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+    }
+
+    /* Risk Framework Guardrails Row */
+    .guardrails-list {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .guard-item {
+      background-color: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 12px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .guard-icon {
+      color: var(--green);
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .guard-text {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* Tables */
+    .table-container {
+      overflow-x: auto;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--bg-surface-elevated);
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 0.5px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+    }
+
+    tr:hover td {
+      background-color: var(--bg-surface-hover);
+    }
+
+    .tag {
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .tag-buy { background-color: rgba(0, 230, 118, 0.2); color: var(--green); }
+    .tag-sell { background-color: rgba(255, 23, 68, 0.2); color: var(--red); }
+    .tag-win { background-color: rgba(0, 230, 118, 0.2); color: var(--green); }
+    .tag-loss { background-color: rgba(255, 23, 68, 0.2); color: var(--red); }
+    .tag-hold { background-color: rgba(255, 171, 0, 0.2); color: var(--amber); }
+
+    .profit-positive { color: var(--green); font-weight: 700; }
+    .profit-negative { color: var(--red); font-weight: 700; }
+
+    .penalty-pill {
+      background-color: rgba(255, 23, 68, 0.2);
+      color: var(--red);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      display: inline-block;
+    }
+
+    /* Modal Backdrop & Box */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.75);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-accent);
+      padding: 24px;
+      border-radius: 8px;
+      max-width: 460px;
+      width: 90%;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    /* Footer */
+    .footer-bar {
+      margin-top: 20px;
+      padding: 16px 0;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11px;
+      color: var(--text-dim);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+    }
+
+    .read-only-banner {
+      padding: 10px 20px;
+      border-bottom: 1px solid rgba(255, 190, 80, 0.35);
+      background: rgba(255, 190, 80, 0.08);
+      color: #ffce76;
+      font: 600 12px var(--font-mono);
+      text-align: center;
+    }
+
+    body.read-only .control-deck,
+    body.read-only #btnRunAudit,
+    body.read-only [onclick*="promptClosePosition"],
+    body.read-only #addAccountModal,
+    body.read-only #closeModal {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="{{ 'read-only' if not state.trading_enabled else '' }}">
+
+  <!-- Top Navigation Bar -->
+  <header class="header-bar">
+    <div class="brand-section">
+      <div class="brand-logo">▲</div>
+      <div>
+        <div class="brand-title">Aethelwulf Quantitative Capital</div>
+        <div class="brand-subtitle">Autonomous AI Hedge Fund &amp; Multi-Broker Execution Desk</div>
+      </div>
+    </div>
+
+    <div class="control-deck">
+      <!-- Multi-Account & Server Selector -->
+      <div class="control-group" style="border: 1px solid rgba(0, 210, 255, 0.4); background: rgba(0, 210, 255, 0.05);">
+        <span class="control-label" style="color: var(--cyan);">Account</span>
+        <select id="accountSelect" onchange="onAccountChange()" style="max-width: 220px; color: var(--cyan); font-weight: 700; border-color: rgba(0, 210, 255, 0.5);">
+          <option value="">Loading accounts...</option>
+        </select>
+        <button class="btn btn-primary" style="padding: 3px 8px; font-size: 11px;" onclick="openAddAccountModal()" title="Add another MT5 Broker Account">
+          ➕ New
+        </button>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Interval</span>
+        <select id="intervalSelect" onchange="updateEngineSettings()">
+          <option value="10">10s (High-Frequency)</option>
+          <option value="30" selected>30s (Default)</option>
+          <option value="60">1m (Standard)</option>
+          <option value="300">5m (Macro)</option>
+          <option value="3600">1h (Institutional)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Risk/Trade</span>
+        <input type="number" id="riskInput" min="0.1" max="5.0" step="0.1" value="1.0" style="width: 60px;" onchange="updateEngineSettings()">
+        <span style="font-size: 11px; color: var(--text-muted);">%</span>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Min Accuracy / Signal</span>
+        <select id="confidenceSelect" onchange="updateEngineSettings()" style="width: 85px;">
+          <option value="10">10%</option>
+          <option value="20">20%</option>
+          <option value="30">30%</option>
+          <option value="40">40%</option>
+          <option value="50">50%</option>
+          <option value="60">60%</option>
+          <option value="65" selected>65% (Def)</option>
+          <option value="70">70%</option>
+          <option value="80">80%</option>
+          <option value="90">90%</option>
+        </select>
+      </div>
+
+      <button id="toggleEngineBtn" class="btn btn-toggle-engine" onclick="toggleEngine()">
+        <span>▶ Start Autonomous Engine</span>
+      </button>
+    </div>
+  </header>
+
+  {% if not state.trading_enabled %}
+  <div class="read-only-banner">
+    READ-ONLY DEPLOYMENT · MT5 DATA AND TRADING CONTROLS ARE UNAVAILABLE
+  </div>
+  {% endif %}
+
+  <!-- Main Grid Dashboard -->
+  <main class="dashboard-container">
+
+    <!-- Row 1: Metrics Overview -->
+    <section class="metrics-row">
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-title">Live Account Equity</span>
+          <span style="color: var(--cyan); font-family: var(--font-mono); font-size: 11px;">USD</span>
+        </div>
+        <div class="metric-value" id="valEquity">$100,000.00</div>
+        <div class="metric-sub">
+          Balance: <span id="valBalance" style="color: var(--text-main); font-weight: 600;">$100,000.00</span>
+          &bull; <span id="valActiveBroker" style="color: var(--cyan); font-weight: 600;">MetaQuotes-Demo</span> (#<span id="valActiveLogin">5058711896</span>)
+        </div>
+      </div>
+
+      <div class="metric-card green">
+        <div class="metric-header">
+          <span class="metric-title">Engine Surveillance Status</span>
+          <span class="pulse-dot" id="enginePulse"></span>
+        </div>
+        <div class="metric-value" id="valEngineStatus" style="font-size: 22px;">STANDBY</div>
+        <div class="metric-sub">Core Model: <span style="color: var(--cyan); font-weight: 600;" id="valModelName">NVIDIA Nemotron</span></div>
+      </div>
+
+      <div class="metric-card amber">
+        <div class="metric-header">
+          <span class="metric-title">Latest AI Signal Conviction</span>
+          <span id="valLastAsset" style="color: var(--cyan); font-family: var(--font-mono); font-size: 11px; font-weight: 700;">EURUSDm</span>
+        </div>
+        <div class="metric-value" id="valConfidence">0%</div>
+        <div class="metric-sub">Signal: <span id="valSignalSub" class="tag tag-hold">HOLD</span> (Min: <span id="valMinConfidence">65</span>% Req)</div>
+      </div>
+
+      <div class="metric-card purple">
+        <div class="metric-header">
+          <span class="metric-title">Portfolio Execution Ledger</span>
+          <span style="color: var(--purple); font-family: var(--font-mono); font-size: 11px;">RECONCILED</span>
+        </div>
+        <div class="metric-value" id="valFillsCount">0</div>
+        <div class="metric-sub">Active Open Deals: <span id="valOpenCount" style="color: var(--cyan); font-weight: 600;">0</span></div>
+      </div>
+    </section>
+
+    <!-- Row 2: Intelligence & Network Topology -->
+    <section class="intelligence-row">
+      <!-- Left: Decision Intelligence & Reasoning -->
+      <div class="card decision-panel">
+        <div class="card-title">
+          <span>Autonomous AI Decision Intelligence</span>
+          <span style="font-size: 10px; color: var(--text-dim);" id="valLastScan">Awaiting first scan cycle...</span>
+        </div>
+
+        <div class="decision-badge-row">
+          <div id="badgeSignal" class="badge-signal badge-HOLD">HOLD</div>
+          <div class="target-asset-tag" id="badgeSymbol">WAITING</div>
+          <div style="font-size: 12px; color: var(--text-muted); font-family: var(--font-mono);">
+            Ref Price: <span id="valRefPrice" style="color: var(--text-main); font-weight: 700;">--</span>
+          </div>
+        </div>
+
+        <div class="confidence-meter-container">
+          <div style="display: flex; justify-content: space-between; font-size: 11px;">
+            <span style="color: var(--text-muted); text-transform: uppercase; font-weight: 600;">Conviction Score</span>
+            <span id="valConfidencePct" style="font-family: var(--font-mono); color: var(--cyan); font-weight: 700;">0%</span>
+          </div>
+          <div class="confidence-bar-bg">
+            <div class="confidence-bar-fill" id="confidenceBar"></div>
+          </div>
+        </div>
+
+        <div class="stop-target-grid">
+          <div class="stop-target-box">
+            <div class="box-title">Geometric Stop-Loss (1.5x ATR)</div>
+            <div class="box-val" id="valStopLoss" style="color: var(--red);">--</div>
+          </div>
+          <div class="stop-target-box">
+            <div class="box-title">Profit Target (3.0x ATR)</div>
+            <div class="box-val" id="valTakeProfit" style="color: var(--green);">--</div>
+          </div>
+          <div class="stop-target-box">
+            <div class="box-title">Risk-Reward Profile</div>
+            <div class="box-val" style="color: var(--cyan);">1 : 2.00 R:R</div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size: 10px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-bottom: 4px;">
+            NVIDIA AI Quantitative Rationale &amp; Deductions:
+          </div>
+          <div class="logic-box" id="valLogic">
+            Autonomous hedge fund engine standing by. Click "Start Autonomous Engine" to begin multi-asset technical surveillance.
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Real-time Multi-Asset Correlation Topology -->
+      <div class="card topology-container">
+        <div class="card-title" style="width: 100%;">
+          <span>Multi-Asset Neural Correlation Graph</span>
+          <span style="font-size: 10px; color: var(--green); font-weight: 600;">● LIVE TOPOLOGY</span>
+        </div>
+        <canvas id="topologyCanvas" width="600" height="280"></canvas>
+      </div>
+    </section>
+
+    <!-- Row 3: Institutional Guardrails Deck -->
+    <section class="card" style="padding: 14px 20px;">
+      <div class="card-title" style="margin-bottom: 8px;">Institutional Risk &amp; Execution Guardrails (Active)</div>
+      <div class="guardrails-list">
+        <div class="guard-item">
+          <span class="guard-icon">✓</span>
+          <span class="guard-text">ATR Volatility Sizing (1.5x SL / 3.0x TP)</span>
+        </div>
+        <div class="guard-item">
+          <span class="guard-icon">✓</span>
+          <span class="guard-text">Duplicate Position Prevention [GUARD]</span>
+        </div>
+        <div class="guard-item">
+          <span class="guard-icon">✓</span>
+          <span class="guard-text">Automatic Reversal Liquidation [GUARD]</span>
+        </div>
+        <div class="guard-item">
+          <span class="guard-icon">✓</span>
+          <span class="guard-text">Cross-Asset Divergence Filter</span>
+        </div>
+        <div class="guard-item">
+          <span class="guard-icon">✓</span>
+          <span class="guard-text">Chief Risk Officer Self-Learning Loop</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 4: Active Portfolio Exposure Table -->
+    <section class="card">
+      <div class="card-title">
+        <span>Portfolio Open Positions (MT5 Exposure)</span>
+        <span style="font-size: 11px; font-family: var(--font-mono); color: var(--text-muted);" id="activeExposureCount">0 Positions Active</span>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticket</th>
+              <th>Symbol</th>
+              <th>Side</th>
+              <th>Volume</th>
+              <th>Entry Price</th>
+              <th>Current Price</th>
+              <th>Stop Loss</th>
+              <th>Take Profit</th>
+              <th>Floating P/L ($)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="exposureTableBody">
+            <tr>
+              <td colspan="10" style="text-align: center; color: var(--text-dim); padding: 20px;">
+                No open positions currently active in MetaTrader 5 terminal.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Row 5: Self-Learning Desk (Auditor Loop) -->
+    <section class="card">
+      <div class="card-title">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span>Self-Learning Auditor Desk (Chief Risk Officer Engine)</span>
+          <span id="activeRulesBadge" style="background-color: rgba(0, 210, 255, 0.15); color: var(--cyan); padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 700;">
+            0 Active Rules
+          </span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="font-size: 11px; color: var(--text-muted);" id="lastAuditTime">Last Audit: Never</span>
+          <button id="btnRunAudit" class="btn btn-primary" onclick="triggerManualAudit()">
+            <span>⚡ Run Audit Now</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Rule ID</th>
+              <th>Affected Symbol</th>
+              <th>Discovered Failure Setup</th>
+              <th>Penalty Deduction</th>
+              <th>Sample Losses</th>
+              <th>Auditor Evidence &amp; Statistical Context</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="rulesTableBody">
+            <tr>
+              <td colspan="7" style="text-align: center; color: var(--text-dim); padding: 20px;">
+                Auditor rulebook is currently clean. System will autonomously synthesize risk rules upon loss detection.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Row 6: Confirmed Fills Ledger (Memory Store) -->
+    <section class="card">
+      <div class="card-title">
+        <span>Historical Trade Memory Ledger &amp; Reconciled Deals</span>
+        <span style="font-size: 11px; color: var(--text-muted);">Stored persistently in memory.json</span>
+      </div>
+      <div class="table-container" style="max-height: 320px; overflow-y: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticket / Deal</th>
+              <th>Recorded At</th>
+              <th>Symbol</th>
+              <th>Side</th>
+              <th>Fill Price</th>
+              <th>Exit Price</th>
+              <th>Realized P/L ($)</th>
+              <th>Volume</th>
+              <th>Outcome</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tradeHistoryBody">
+            <tr>
+              <td colspan="10" style="text-align: center; color: var(--text-dim); padding: 20px;">
+                Trade memory ledger empty. Completed trades will automatically reconcile here.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-bar">
+      <div>AETHELWULF QUANTITATIVE CAPITAL // AUTONOMOUS AI HEDGE FUND ARCHITECTURE</div>
+      <div>FASTAPI • METATRADER 5 • NVIDIA AI • SELF-LEARNING RISK ENGINE</div>
+    </footer>
+
+  </main>
+
+  <!-- Liquidation Confirmation Modal -->
+  <div id="closeModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="font-size: 15px; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">
+        Confirm Manual Position Liquidation
+      </div>
+      <div style="font-size: 12px; color: var(--text-muted); line-height: 1.6;" id="modalText">
+        Are you sure you want to close position ticket #12345678 immediately at current market price?
+      </div>
+      <div class="modal-actions">
+        <button class="btn" style="background-color: var(--bg-surface-elevated); color: var(--text-muted);" onclick="closeModal()">Cancel</button>
+        <button id="confirmCloseBtn" class="btn btn-danger-sm" style="padding: 8px 16px; font-size: 12px;" onclick="confirmClosePosition()">Liquidate Immediately</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add MT5 Broker Account Modal -->
+  <div id="addAccountModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 480px;">
+      <div style="font-size: 16px; font-weight: 700; color: var(--cyan); margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between;">
+        <span>Add MT5 Broker Account</span>
+        <button onclick="closeAddAccountModal()" style="background: none; border: none; color: var(--text-dim); font-size: 20px; cursor: pointer;">&times;</button>
+      </div>
+      <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5;">
+        Register any broker account (Exness, FTMO, MetaQuotes, IC Markets) to trade or monitor dynamically from this dashboard.
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <div>
+          <label style="font-size: 10px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.5px;">Account Label / Nickname</label>
+          <input type="text" id="newAccLabel" placeholder="e.g. Exness Real 1, FTMO Demo" style="width: 100%; margin-top: 4px; padding: 6px 10px;">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div>
+            <label style="font-size: 10px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.5px;">Account Number (Login)</label>
+            <input type="number" id="newAccLogin" placeholder="e.g. 5058711896" style="width: 100%; margin-top: 4px; padding: 6px 10px;">
+          </div>
+          <div>
+            <label style="font-size: 10px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.5px;">Trading Password</label>
+            <input type="password" id="newAccPassword" placeholder="MT5 Password" style="width: 100%; margin-top: 4px; padding: 6px 10px;">
+          </div>
+        </div>
+
+        <div>
+          <label style="font-size: 10px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.5px;">Broker Server Name</label>
+          <input type="text" id="newAccServer" placeholder="e.g. Exness-MT5Real, FTMO-Demo, MetaQuotes-Demo" style="width: 100%; margin-top: 4px; padding: 6px 10px;">
+        </div>
+
+        <div>
+          <label style="font-size: 10px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.5px;">Terminal Path (Optional)</label>
+          <input type="text" id="newAccPath" value="C:\Program Files\MetaTrader 5\terminal64.exe" style="width: 100%; margin-top: 4px; padding: 6px 10px; font-size: 11px;">
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px;">
+          <input type="checkbox" id="newAccSwitchNow" checked style="cursor: pointer;">
+          <label for="newAccSwitchNow" style="font-size: 12px; color: var(--text-main); cursor: pointer;">Connect and switch to this account immediately</label>
+        </div>
+      </div>
+
+      <div class="modal-actions" style="margin-top: 20px;">
+        <button class="btn" style="background-color: var(--bg-surface-elevated); color: var(--text-muted);" onclick="closeAddAccountModal()">Cancel</button>
+        <button id="saveAccountBtn" class="btn btn-primary" onclick="submitAddAccount()">💾 Save &amp; Connect Account</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let isRunning = false;
+    let pendingCloseTicket = null;
+    let currentAccountId = "";
+
+    // Canvas Multi-Asset Topology Simulation
+    const canvas = document.getElementById("topologyCanvas");
+    const ctx = canvas.getContext("2d");
+    let width = canvas.width;
+    let height = canvas.height;
+
+    const monitoredAssets = [
+      { name: "EURUSDm", x: 100, y: 80, color: "#00d2ff" },
+      { name: "GBPUSDm", x: 250, y: 50, color: "#3b82f6" },
+      { name: "USDJPYm", x: 420, y: 70, color: "#ffab00" },
+      { name: "USDCHFm", x: 530, y: 130, color: "#10b981" },
+      { name: "USDCADm", x: 480, y: 220, color: "#a855f7" },
+      { name: "AUDUSDm", x: 330, y: 230, color: "#00e676" },
+      { name: "BTCUSDm", x: 180, y: 210, color: "#f59e0b" },
+      { name: "XAUUSDm", x: 290, y: 140, color: "#ffd700", isCore: true }
+    ];
+
+    let pulsePhase = 0;
+
+    function drawTopology() {
+      ctx.clearRect(0, 0, width, height);
+
+      pulsePhase += 0.04;
+      const pulseFactor = 0.5 + 0.5 * Math.sin(pulsePhase);
+
+      // Draw connection lines
+      for (let i = 0; i < monitoredAssets.length; i++) {
+        for (let j = i + 1; j < monitoredAssets.length; j++) {
+          const a = monitoredAssets[i];
+          const b = monitoredAssets[j];
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+
+          if (dist < 260) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(38, 58, 84, ${0.15 + 0.15 * (1 - dist / 260)})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            // Animated particle along the line if engine is running
+            if (isRunning) {
+              const t = (pulsePhase * 0.4 + (i + j) * 0.2) % 1;
+              const px = a.x + (b.x - a.x) * t;
+              const py = a.y + (b.y - a.y) * t;
+              ctx.beginPath();
+              ctx.arc(px, py, 2, 0, Math.PI * 2);
+              ctx.fillStyle = a.color;
+              ctx.shadowColor = a.color;
+              ctx.shadowBlur = 4;
+              ctx.fill();
+              ctx.shadowBlur = 0;
+            }
+          }
+        }
+      }
+
+      // Draw asset nodes
+      monitoredAssets.forEach((asset) => {
+        const radius = asset.isCore ? 14 : 10;
+
+        // Outer glow circle
+        ctx.beginPath();
+        ctx.arc(asset.x, asset.y, radius + (isRunning ? pulseFactor * 4 : 0), 0, Math.PI * 2);
+        ctx.fillStyle = asset.color + (isRunning ? "33" : "15");
+        ctx.fill();
+
+        // Node center
+        ctx.beginPath();
+        ctx.arc(asset.x, asset.y, radius, 0, Math.PI * 2);
+        ctx.fillStyle = "#0b111a";
+        ctx.strokeStyle = asset.color;
+        ctx.lineWidth = asset.isCore ? 2.5 : 1.5;
+        ctx.stroke();
+        ctx.fill();
+
+        // Node Text
+        ctx.font = asset.isCore ? "bold 11px JetBrains Mono" : "10px JetBrains Mono";
+        ctx.fillStyle = "#f0f4f8";
+        ctx.textAlign = "center";
+        ctx.fillText(asset.name.replace("m", ""), asset.x, asset.y + (asset.isCore ? 24 : 20));
+      });
+
+      requestAnimationFrame(drawTopology);
+    }
+    drawTopology();
+
+    // Multi-Account Registry Functions
+    async function loadAccountsList() {
+      try {
+        const res = await fetch('/api/accounts');
+        if (!res.ok) return;
+        const data = await res.json();
+        const select = document.getElementById("accountSelect");
+        currentAccountId = data.active_account_id;
+
+        select.innerHTML = data.accounts.map(a => `
+          <option value="${a.id}" ${a.id === data.active_account_id ? 'selected' : ''}>
+            ${a.label || (a.server + ' #' + a.login)}
+          </option>
+        `).join('');
+      } catch (err) {
+        console.error("Failed to load accounts list:", err);
+      }
+    }
+
+    async function onAccountChange() {
+      const select = document.getElementById("accountSelect");
+      const targetId = select.value;
+      if (!targetId || targetId === currentAccountId) return;
+
+      select.disabled = true;
+      try {
+        const res = await fetch('/api/accounts/switch', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ account_id: targetId })
+        });
+        const result = await res.json();
+        if (result.status === "success") {
+          currentAccountId = targetId;
+          alert(`✅ Broker Connected:\n${result.message}\nEquity: $${Number(result.equity).toLocaleString()}`);
+          fetchTelemetry();
+        } else {
+          alert(`❌ Failed to switch account:\n${result.message}`);
+          loadAccountsList();
+        }
+      } catch (err) {
+        console.error("Account switch error:", err);
+        alert("Network error switching account: " + err);
+        loadAccountsList();
+      } finally {
+        select.disabled = false;
+      }
+    }
+
+    function openAddAccountModal() {
+      document.getElementById("addAccountModal").style.display = "flex";
+    }
+
+    function closeAddAccountModal() {
+      document.getElementById("addAccountModal").style.display = "none";
+    }
+
+    async function submitAddAccount() {
+      const label = document.getElementById("newAccLabel").value.trim();
+      const login = parseInt(document.getElementById("newAccLogin").value);
+      const password = document.getElementById("newAccPassword").value.trim();
+      const server = document.getElementById("newAccServer").value.trim();
+      const path = document.getElementById("newAccPath").value.trim();
+      const switchNow = document.getElementById("newAccSwitchNow").checked;
+
+      if (!login || !password || !server) {
+        alert("Please provide Account Number (Login), Password, and Broker Server Name.");
+        return;
+      }
+
+      const saveBtn = document.getElementById("saveAccountBtn");
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Connecting to Broker...";
+
+      try {
+        const res = await fetch('/api/accounts/add', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            label: label || `Account #${login} (${server})`,
+            login: login,
+            password: password,
+            server: server,
+            path: path,
+            switch_now: switchNow
+          })
+        });
+        const result = await res.json();
+        if (result.status === "success") {
+          closeAddAccountModal();
+          alert(`✅ Broker Account Registered!\n${result.message}`);
+          await loadAccountsList();
+          fetchTelemetry();
+          // Reset inputs
+          document.getElementById("newAccLabel").value = "";
+          document.getElementById("newAccLogin").value = "";
+          document.getElementById("newAccPassword").value = "";
+          document.getElementById("newAccServer").value = "";
+        } else {
+          alert(`❌ Registration Error:\n${result.message}`);
+        }
+      } catch (err) {
+        console.error("Error adding account:", err);
+        alert("Error adding account: " + err);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "💾 Save & Connect Account";
+      }
+    }
+
+    // Polling System Telemetry
+    async function fetchTelemetry() {
+      try {
+        const response = await fetch('/api/status');
+        if (!response.ok) return;
+        const data = await response.json();
+        renderDashboard(data);
+      } catch (err) {
+        console.error("Telemetry poll failed:", err);
+      }
+    }
+
+    function renderDashboard(state) {
+      isRunning = state.is_running;
+
+      // Header Button State
+      const toggleBtn = document.getElementById("toggleEngineBtn");
+      if (isRunning) {
+        toggleBtn.className = "btn btn-toggle-engine running";
+        toggleBtn.innerHTML = "<span>⏹ Stop Autonomous Engine</span>";
+        document.getElementById("valEngineStatus").textContent = "ACTIVE";
+        document.getElementById("valEngineStatus").style.color = "var(--green)";
+        document.getElementById("enginePulse").className = "pulse-dot active";
+      } else {
+        toggleBtn.className = "btn btn-toggle-engine";
+        toggleBtn.innerHTML = "<span>▶ Start Autonomous Engine</span>";
+        document.getElementById("valEngineStatus").textContent = "STANDBY";
+        document.getElementById("valEngineStatus").style.color = "var(--text-main)";
+        document.getElementById("enginePulse").className = "pulse-dot";
+      }
+
+      // Live Metrics
+      document.getElementById("valEquity").textContent = "$" + Number(state.equity).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById("valBalance").textContent = "$" + Number(state.balance).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById("valModelName").textContent = state.model_name || "NVIDIA Nemotron";
+
+      if (state.active_server) {
+        document.getElementById("valActiveBroker").textContent = state.active_server;
+      }
+      if (state.active_login) {
+        document.getElementById("valActiveLogin").textContent = state.active_login;
+      }
+
+      // AI Decision Telemetry
+      const sig = state.last_signal || "HOLD";
+      const conf = state.last_confidence || 0;
+      document.getElementById("valConfidence").textContent = conf + "%";
+      document.getElementById("valConfidencePct").textContent = conf + "%";
+      document.getElementById("confidenceBar").style.width = conf + "%";
+
+      const sigBadge = document.getElementById("badgeSignal");
+      sigBadge.textContent = sig;
+      sigBadge.className = `badge-signal badge-${sig}`;
+
+      const sigSub = document.getElementById("valSignalSub");
+      sigSub.textContent = sig;
+      sigSub.className = `tag tag-${sig.toLowerCase()}`;
+
+      document.getElementById("badgeSymbol").textContent = state.last_symbol || "SURVEILLANCE";
+      document.getElementById("valLastAsset").textContent = state.last_symbol || "EURUSDm";
+
+      document.getElementById("valRefPrice").textContent = state.last_entry_price ? Number(state.last_entry_price).toFixed(5) : "--";
+      document.getElementById("valStopLoss").textContent = state.last_stop_loss ? Number(state.last_stop_loss).toFixed(5) : "--";
+      document.getElementById("valTakeProfit").textContent = state.last_take_profit ? Number(state.last_take_profit).toFixed(5) : "--";
+
+      document.getElementById("valLogic").textContent = state.last_logic || "No rationale available.";
+
+      if (state.last_scan_time) {
+        const d = new Date(state.last_scan_time);
+        document.getElementById("valLastScan").textContent = "Scanned: " + d.toLocaleTimeString();
+      }
+
+      // Exposure Table
+      const pos = state.open_positions || [];
+      document.getElementById("valOpenCount").textContent = pos.length;
+      document.getElementById("activeExposureCount").textContent = `${pos.length} Positions Active`;
+      const expTbody = document.getElementById("exposureTableBody");
+
+      if (pos.length === 0) {
+        expTbody.innerHTML = `<tr><td colspan="10" style="text-align: center; color: var(--text-dim); padding: 20px;">No open positions currently active in MetaTrader 5 terminal.</td></tr>`;
+      } else {
+        expTbody.innerHTML = pos.map(p => {
+          const profitClass = p.profit >= 0 ? "profit-positive" : "profit-negative";
+          const sideClass = p.type === "BUY" ? "tag-buy" : "tag-sell";
+          return `
+            <tr>
+              <td>#${p.ticket}</td>
+              <td style="font-weight: 700; color: var(--cyan);">${p.symbol}</td>
+              <td><span class="tag ${sideClass}">${p.type}</span></td>
+              <td>${p.volume}</td>
+              <td>${p.price_open}</td>
+              <td>${p.price_current}</td>
+              <td style="color: var(--red);">${p.sl || '--'}</td>
+              <td style="color: var(--green);">${p.tp || '--'}</td>
+              <td class="${profitClass}">${p.profit >= 0 ? '+' : ''}$${p.profit.toFixed(2)}</td>
+              <td>
+                <button class="btn btn-danger-sm" onclick="promptClosePosition(${p.ticket}, '${p.symbol}')">Close</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Learned Rules Table
+      const rules = state.learned_rules || [];
+      document.getElementById("activeRulesBadge").textContent = `${rules.length} Active Rules`;
+      if (state.last_audit_at) {
+        const ad = new Date(state.last_audit_at);
+        document.getElementById("lastAuditTime").textContent = "Last Audit: " + ad.toLocaleDateString() + " " + ad.toLocaleTimeString();
+      }
+      const rulesTbody = document.getElementById("rulesTableBody");
+
+      if (rules.length === 0) {
+        rulesTbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-dim); padding: 20px;">Auditor rulebook is currently clean. System will autonomously synthesize risk rules upon loss detection.</td></tr>`;
+      } else {
+        rulesTbody.innerHTML = rules.map(r => `
+          <tr>
+            <td style="font-weight: 700; color: var(--cyan);">${r.rule_id || 'RULE'}</td>
+            <td><span class="tag" style="background-color: var(--bg-surface-elevated); color: var(--text-main);">${r.affected_symbol}</span></td>
+            <td style="font-weight: 600;">${r.setup}</td>
+            <td><span class="penalty-pill">-${r.confidence_reduction_points} pts</span></td>
+            <td>${r.sample_size}</td>
+            <td style="color: #94a3b8; font-size: 11px;">${r.evidence}</td>
+            <td><span class="tag tag-win">${r.status || 'ACTIVE'}</span></td>
+          </tr>
+        `).join('');
+      }
+
+      // Trade Memory Ledger
+      const history = state.trade_history || [];
+      document.getElementById("valFillsCount").textContent = history.length;
+      const histTbody = document.getElementById("tradeHistoryBody");
+
+      if (history.length === 0) {
+        histTbody.innerHTML = `<tr><td colspan="10" style="text-align: center; color: var(--text-dim); padding: 20px;">Trade memory ledger empty. Completed trades will automatically reconcile here.</td></tr>`;
+      } else {
+        histTbody.innerHTML = history.slice(-50).reverse().map(h => {
+          const sideClass = (h.signal === "BUY") ? "tag-buy" : "tag-sell";
+          const p = h.realized_profit;
+          let profitHtml = '<span style="color: var(--text-dim);">--</span>';
+          let outcomeTag = '<span class="tag tag-hold">OPEN</span>';
+          
+          if (h.status === "CLOSED" && p !== undefined && p !== null) {
+            const pClass = p >= 0 ? "profit-positive" : "profit-negative";
+            profitHtml = `<span class="${pClass}">${p >= 0 ? '+' : ''}$${Number(p).toFixed(2)}</span>`;
+            outcomeTag = (h.outcome === "WIN" || p > 0) ? '<span class="tag tag-win">WIN</span>' : '<span class="tag tag-loss">LOSS</span>';
+          }
+
+          const timeStr = h.recorded_at ? new Date(h.recorded_at).toLocaleTimeString() : '--';
+
+          return `
+            <tr>
+              <td>#${h.ticket || h.order || '--'}</td>
+              <td style="color: var(--text-muted); font-size: 11px;">${timeStr}</td>
+              <td style="font-weight: 700; color: var(--cyan);">${h.symbol}</td>
+              <td><span class="tag ${sideClass}">${h.signal}</span></td>
+              <td>${h.price || h.entry_price || '--'}</td>
+              <td>${h.exit_price || '--'}</td>
+              <td>${profitHtml}</td>
+              <td>${h.volume}</td>
+              <td>${outcomeTag}</td>
+              <td><span class="tag" style="background-color: var(--bg-surface-elevated); color: var(--text-muted); font-size: 9px;">${h.status}</span></td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    // Toggle Engine Start / Stop
+    async function toggleEngine() {
+      const newAction = isRunning ? "stop" : "start";
+      try {
+        const res = await fetch('/api/control', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: newAction })
+        });
+        if (res.ok) {
+          fetchTelemetry();
+        }
+      } catch (err) {
+        console.error("Failed to toggle engine:", err);
+      }
+    }
+
+    // Update Interval / Risk Percent
+    async function updateEngineSettings() {
+      const interval = parseInt(document.getElementById("intervalSelect").value);
+      const risk = parseFloat(document.getElementById("riskInput").value);
+
+      try {
+        await fetch('/api/control', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ interval: interval, risk_percent: risk })
+        });
+      } catch (err) {
+        console.error("Failed to update settings:", err);
+      }
+    }
+
+    // Modal Confirmation for Close
+    function promptClosePosition(ticket, symbol) {
+      pendingCloseTicket = ticket;
+      document.getElementById("modalText").textContent =
+        `Are you sure you want to liquidate position ticket #${ticket} (${symbol}) immediately at market?`;
+      document.getElementById("closeModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      pendingCloseTicket = null;
+      document.getElementById("closeModal").style.display = "none";
+    }
+
+    async function confirmClosePosition() {
+      if (!pendingCloseTicket) return;
+      const t = pendingCloseTicket;
+      closeModal();
+
+      try {
+        const res = await fetch('/api/close', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ticket: t })
+        });
+        const result = await res.json();
+        console.log("Close response:", result);
+        fetchTelemetry();
+      } catch (err) {
+        console.error("Error closing position:", err);
+      }
+    }
+
+    // Trigger Manual Audit
+    async function triggerManualAudit() {
+      const btn = document.getElementById("btnRunAudit");
+      btn.innerHTML = "<span>⏳ Analyzing...</span>";
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/audit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ force: true })
+        });
+        const result = await res.json();
+        console.log("Audit result:", result);
+        alert(`Auditor Report:\n${result.message || JSON.stringify(result)}`);
+        fetchTelemetry();
+      } catch (err) {
+        console.error("Failed to run audit:", err);
+        alert("Audit execution error: " + err);
+      } finally {
+        btn.innerHTML = "<span>⚡ Run Audit Now</span>";
+        btn.disabled = false;
+      }
+    }
+
+    // Initial Load & 3-second Polling Loop
+    loadAccountsList();
+    fetchTelemetry();
+    setInterval(fetchTelemetry, 3000);
+  </script>
+</body>
+</html>
